@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PRARAMBH 2026 | SMCET Orientation</title>
+    
+    <!-- High-Impact Google Fonts: Syne & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050914;
+            --surface-dark: #0d1527;
+            --surface-card: #152038;
+            --primary-cyan: #38bdf8;
+            --primary-violet: #818cf8;
+            --accent-gold: #facc15;
+            --accent-orange: #fb923c;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(13, 21, 39, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.4;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Ambient Glows */
+        .glow-1 {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(0,0,0,0) 70%);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            background: linear-gradient(180deg, rgba(5, 9, 20, 0.82) 0%, var(--bg-dark) 100%), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756defefe?q=80&w=1600') center/cover no-repeat;
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 70px 16px 24px;
+            width: 100%;
+        }
+
+        /* ABSOLUTE CENTERED LOGO HEADER */
+        .logo-header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 14px;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 10;
+            padding: 0 16px;
+        }
+
+        .logo-box {
+            background: rgba(13, 21, 39, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            padding: 8px 24px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .logo-box img {
+            height: 75px;
+            max-height: 80px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 850px;
+            margin-top: 45px;
+        }
+
+        .college-name {
+            font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary-cyan);
+            margin-bottom: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            padding: 5px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Dynamic Title */
+        .event-title {
+            font-size: clamp(3rem, 14vw, 6.5rem);
+            line-height: 0.95;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent-gold) 50%, var(--accent-orange) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.7));
+        }
+
+        .subtitle {
+            font-size: clamp(0.95rem, 4vw, 1.3rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .venue-badge {
+            background: rgba(250, 204, 21, 0.08);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: clamp(0.78rem, 2.8vw, 0.9rem);
+            padding: 6px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tagline {
+            font-size: clamp(0.88rem, 3.2vw, 1.05rem);
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 300;
+            padding: 0 8px;
+        }
+
+        /* TIMER GLASS CARD */
+        .timer-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .timer-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-cyan);
+            margin-bottom: 8px;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .time-box {
+            flex: 1;
+            min-width: 50px;
+        }
+
+        .time-box span {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1;
+            display: block;
+        }
+
+        .time-box label {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.8px;
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 24px auto 0;
+            padding: 0 14px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            color: #ffffff;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 45px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-cyan), var(--accent-gold));
+            margin: 6px auto 0;
+            border-radius: 4px;
+        }
+
+        /* GALLERY CARDS */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .gallery-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .gallery-card p {
+            padding: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+
+        /* SCHEDULE TABS */
+        .schedule-section {
+            margin-bottom: 32px;
+        }
+
+        .tabs-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            width: max-content;
+            margin: 0 auto;
+        }
+
+        .tab-btn {
+            background: var(--surface-dark);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-violet));
+            color: #ffffff;
+            border-color: transparent;
+            font-weight: 700;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--surface-dark);
+            border: 1px solid var(--glass-border);
+            padding: 18px 14px;
+            border-radius: 16px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .tab-content h3 {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 8px;
+        }
+
+        .schedule-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (min-width: 640px) {
+            .schedule-item {
+                flex-direction: row;
+                gap: 16px;
+            }
+
+            .logo-box img {
+                height: 105px;
+                max-height: 110px;
+            }
+
+            .hero {
+                padding-top: 110px;
+            }
+
+            .hero-content {
+                margin-top: 30px;
+            }
+        }
+
+        .time {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--primary-cyan);
+            font-size: 0.92rem;
+            min-width: 100px;
+        }
+
+        .details h4 {
+            color: #ffffff;
+            font-size: 0.98rem;
+        }
+
+        .details p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* TRIBE QUIZ */
+        .quiz-card {
+            background: linear-gradient(135deg, #0d1527 0%, #1e1b4b 100%);
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: 18px;
+            padding: 20px 14px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .quiz-title {
+            color: var(--accent-gold);
+            font-size: 1.35rem;
+            margin-bottom: 4px;
+        }
+
+        .quiz-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 10px 14px;
+            margin: 5px 0;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .quiz-result {
+            display: none;
+            margin-top: 14px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: var(--primary-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        /* FAQ ACCORDION */
+        .faq-section {
+            margin-bottom: 32px;
+        }
+
+        .faq-item {
+            background: var(--surface-dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            background: transparent;
+            border: none;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 16px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 16px 14px 16px;
+        }
+
+        .faq-toggle {
+            color: var(--primary-cyan);
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        /* RSVP FORM SECTION */
+        .rsvp-section {
+            background: linear-gradient(180deg, var(--surface-dark) 0%, var(--bg-dark) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 24px 10px;
+            margin-bottom: 30px;
+        }
+
+        .rsvp-section h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .rsvp-section p {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            font-size: 0.88rem;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .form-container iframe {
+            width: 100%;
+            min-height: 700px;
+            border: none;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-1"></div>
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+        <!-- EXACTLY CENTERED LOGO HEADER -->
+        <div class="logo-header">
+            <div class="logo-box">
+                <img src="images/logo.png" alt="Main Logo" onerror="this.src='https://dummyimage.com/300x120/0d1527/38bdf8&text=PRARAMBH+2026'">
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <p class="college-name">Stani Memorial College of Engineering & Technology</p>
+            <h1 class="event-title">प्रारंभ</h1>
+            <p class="subtitle">ORIENTATION 2026</p>
+            <p class="venue-badge">📍 SMCET Auditorium, Mansarovar</p>
+            <p class="tagline">"Meet New Friends. Create New Memories. Chase New Dreams."</p>
+
+            <!-- COUNTDOWN TIMER -->
+            <div class="timer-container">
+                <div class="timer-title">⚡ Event Countdown (Aug 18, 10:00 AM)</div>
+                <div class="countdown">
+                    <div class="time-box"><span id="days">00</span><label>Days</label></div>
+                    <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+                    <div class="time-box"><span id="minutes">00</span><label>Mins</label></div>
+                    <div class="time-box"><span id="seconds">00</span><label>Secs</label></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- GALLERY SECTION -->
+        <section class="gallery-section">
+            <div class="section-header">
+                <h2>Campus Highlights</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="images/campus.jpg" alt="Campus Building" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756defefe?q=80&w=600'">
+                    <p>CAMPUS</p>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/event.jpg" alt="Orientation Event" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=600'">
+                    <p>EVENTS</p>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/students.jpg" alt="Student Life" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600'">
+                    <p>STUDENTS LIFE</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCHEDULE SECTION -->
+        <section class="schedule-section">
+            <div class="section-header">
+                <h2>6-Day Itinerary</h2>
+            </div>
+
+            <div class="tabs-wrapper">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showDay('day1', this)">Day 1 (Aug 17)</button>
+                    <button class="tab-btn" onclick="showDay('day2', this)">Day 2 (Aug 18)</button>
+                    <button class="tab-btn" onclick="showDay('day3', this)">Day 3 (Aug 19)</button>
+                    <button class="tab-btn" onclick="showDay('day4', this)">Day 4 (Aug 20)</button>
+                    <button class="tab-btn" onclick="showDay('day5', this)">Day 5 (Aug 21)</button>
+                    <button class="tab-btn" onclick="showDay('day6', this)">Day 6 (Aug 22)</button>
+                </div>
+            </div>
+
+            <!-- DAY 1 -->
+            <div id="day1" class="tab-content active">
+                <h3>Day 1: Reporting & Briefing (17th August)</h3>
+                <div class="schedule-item">
+                    <div class="time">Session 1</div>
+                    <div class="details">
+                        <h4>Reporting & Desk Registration</h4>
+                        <p>Student check-in, registration, and receiving orientation badges.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">Session 2</div>
+                    <div class="details">
+                        <h4>Orientation Briefing</h4>
+                        <p>Welcome address and overview of the upcoming week's schedule.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 2 -->
+            <div id="day2" class="tab-content">
+                <h3>Day 2: Main Event Program (18th August)</h3>
+                <div class="schedule-item">
+                    <div class="time">Inauguration</div>
+                    <div class="details">
+                        <h4>Grand Opening Address</h4>
+                        <p>Keynotes from chief guests and leadership team.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">Academics</div>
+                    <div class="details">
+                        <h4>Training & Placements Cell</h4>
+                        <p>Introduction to industry exposure and placement goals.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">Cultural</div>
+                    <div class="details">
+                        <h4>Stage & Music Performances</h4>
+                        <p>Live performances organized by senior student teams.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 3 -->
+            <div id="day3" class="tab-content">
+                <h3>Day 3: Industrial Visit (19th August)</h3>
+                <div class="schedule-item">
+                    <div class="time">Full Day</div>
+                    <div class="details">
+                        <h4>Industrial & Field Trip</h4>
+                        <p>Industry exposure trip to observe real-world technical processes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 4 -->
+            <div id="day4" class="tab-content">
+                <h3>Day 4: Rajasthan Film Festival (20th August)</h3>
+                <div class="schedule-item">
+                    <div class="time">Special Event</div>
+                    <div class="details">
+                        <h4>Talent Round for Freshers</h4>
+                        <p>Performing arts showcase in association with RFF.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 5 -->
+            <div id="day5" class="tab-content">
+                <h3>Day 5: Clubs Orientation (21st August)</h3>
+                <div class="schedule-item">
+                    <div class="time">Expo</div>
+                    <div class="details">
+                        <h4>Explore & Join Student Clubs</h4>
+                        <p>Booths for Technical, Cultural, Sports, Social, and Literature clubs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 6 -->
+            <div id="day6" class="tab-content">
+                <h3>Day 6: Annual Sports Day (22nd August)</h3>
+                <div class="schedule-item">
+                    <div class="time">Matches</div>
+                    <div class="details">
+                        <h4>Cricket, Basketball & Athletics</h4>
+                        <p>Inter-batch sports tournaments on the campus ground.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRIBE QUIZ -->
+        <section class="quiz-card">
+            <h3 class="quiz-title">🎯 Campus Tribe Quiz</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem;">Where are you most likely to spend your free time?</p>
+            <div style="margin-top: 14px;">
+                <button class="quiz-btn" onclick="checkTribe('tech')">💻 Hacking away at projects</button>
+                <button class="quiz-btn" onclick="checkTribe('cultural')">🎤 Performing on stage</button>
+                <button class="quiz-btn" onclick="checkTribe('sports')">🏆 On the sports court</button>
+                <button class="quiz-btn" onclick="checkTribe('literature')">📚 Debating & writing</button>
+            </div>
+            <div id="quizResult" class="quiz-result"></div>
+        </section>
+
+        <!-- FAQ ACCORDION -->
+        <section class="faq-section">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Is attendance mandatory for all 6 days?
+                    <span class="faq-toggle">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, all freshers are encouraged to attend to complete registration and get accustomed to campus life.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    What is the suggested dress code?
+                    <span class="faq-toggle">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Formal or semi-formal attire for Days 1 & 2. Casual attire is recommended for the field trip, and sports attire for Day 6.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP SECTION -->
+        <section class="rsvp-section" id="rsvp">
+            <h2>Reserve Your Seat</h2>
+            <p>Confirm your attendance for Prarambh 2026</p>
+            
+            <div class="form-container">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdEKPjuffcAaE2TkvRumjiZfWaPl1AAAMuQT8ya5vtzpmG3Pg/viewform?embedded=true" width="640" height="700" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- JS LOGIC -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const targetDate = new Date("2026-08-18T10:00:00+05:30").getTime();
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                const daysEl = document.getElementById("days");
+                const hoursEl = document.getElementById("hours");
+                const minsEl = document.getElementById("minutes");
+                const secsEl = document.getElementById("seconds");
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    if (daysEl) daysEl.textContent = days < 10 ? '0' + days : days;
+                    if (hoursEl) hoursEl.textContent = hours < 10 ? '0' + hours : hours;
+                    if (minsEl) minsEl.textContent = minutes < 10 ? '0' + minutes : minutes;
+                    if (secsEl) secsEl.textContent = seconds < 10 ? '0' + seconds : seconds;
+                } else {
+                    const timerContainer = document.querySelector(".timer-container");
+                    if (timerContainer) {
+                        timerContainer.innerHTML = "<h3 style='color:var(--accent-gold); font-family:Syne;'>🎉 Prarambh 2026 is Live!</h3>";
+                    }
+                }
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        });
+
+        function showDay(dayId, btn) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            const selectedDay = document.getElementById(dayId);
+            if (selectedDay) selectedDay.classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function checkTribe(tribe) {
+            const resultBox = document.getElementById('quizResult');
+            resultBox.style.display = 'block';
+            
+            const tribes = {
+                'tech': "⚡ Match: <strong>Technical Club</strong>! Don't miss Day 5 orientations!",
+                'cultural': "🎭 Match: <strong>Cultural Club</strong>! Be sure to register for Day 4's Talent Round!",
+                'sports': "⚽ Match: <strong>Sports Club</strong>! Get ready for matches on Day 6!",
+                'literature': "📖 Match: <strong>Literature Club</strong>! Check out their booth on Day 5!"
+            };
+            resultBox.innerHTML = tribes[tribe] || '';
+        }
+
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            item.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
